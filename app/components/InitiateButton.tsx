@@ -3,23 +3,22 @@
 import Link from "next/link";
 
 export default function InitiateButton() {
-  const handleMouseEnter = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.currentTarget.style.backgroundColor = "var(--color-primary-teal)";
-  };
-
-  const handleMouseLeave = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.currentTarget.style.backgroundColor = "transparent";
-  };
-
   return (
     <Link
-      href="/estoque"
+      href="/login"
+      className="px-12 py-3 rounded font-bold text-base tracking-widest uppercase transition-all duration-200"
       style={{
-        borderColor: "var(--color-primary-teal)",
+        backgroundColor: "var(--color-primary-yellow)",
+        color: "var(--color-primary-black)",
       }}
-      className="px-16 py-3 border-2 rounded-lg font-semibold text-lg transition-all text-white hover:text-white"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onMouseEnter={(e) => {
+        (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "var(--color-yellow-bright)";
+        (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 4px 20px rgba(245,180,0,0.4)";
+      }}
+      onMouseLeave={(e) => {
+        (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "var(--color-primary-yellow)";
+        (e.currentTarget as HTMLAnchorElement).style.boxShadow = "none";
+      }}
     >
       Iniciar
     </Link>

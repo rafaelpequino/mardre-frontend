@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Echeinbetter",
-  description: "Engenharia de Computação - Senac Santo Amaro",
+  title: "Mardré Solutions",
+  description: "Módulo Autônomo de Reconhecimento e Distribuição Robotizada de Elementos — Senac Santo Amaro",
 };
 
 export default function RootLayout({
