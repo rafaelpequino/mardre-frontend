@@ -58,9 +58,9 @@ export default function Home() {
         >
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
             {[
-              { icon: "▲", label: "Hardware Integrado", desc: "Sensores, atuadores e módulos embarcados operando em conjunto com o software." },
-              { icon: "◆", label: "Reconhecimento Autônomo", desc: "Identificação e classificação de elementos sem intervenção humana." },
-              { icon: "●", label: "Dashboard Power BI", desc: "Visualização em tempo real de dados operacionais e indicadores de desempenho." },
+              { icon: "▲", label: "Hardware", desc: "Esteira industrial com foco em automatização de processos" },
+              { icon: "◆", label: "Software", desc: "Controle e monitoramento de estoque, processos e operações." },
+              { icon: "●", label: "Power BI", desc: "Visualização em tempo real de dados operacionais e indicadores de desempenho." },
             ].map((item) => (
               <div key={item.label} className="flex flex-col items-center gap-3">
                 <span className="text-2xl font-bold" style={{ color: "var(--color-primary-yellow)" }}>
@@ -99,40 +99,41 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {[
-                {
-                  title: "Sistema embarcado",
-                  desc: "Hardware projetado e fabricado pelo time: microcontroladores, sensores e estrutura física modelada em 3D.",
-                },
-                {
-                  title: "Software full-stack",
-                  desc: "API RESTful, banco de dados relacional e interface web moderna integrados ao módulo físico.",
-                },
-                {
-                  title: "Modelagem 3D",
-                  desc: "Estrutura do módulo projetada com CAD e impressa em 3D, garantindo precisão dimensional e encaixe dos componentes.",
-                },
-                {
-                  title: "Inteligência com Power BI",
-                  desc: "Dashboard analítico conectado ao sistema, exibindo KPIs operacionais e histórico de distribuição em tempo real.",
-                },
-              ].map((card) => (
-                <div
-                  key={card.title}
-                  className="rounded-lg p-6 flex flex-col gap-2"
-                  style={{
-                    backgroundColor: "var(--color-gray-light)",
-                    borderLeft: "4px solid var(--color-primary-yellow)",
-                  }}
-                >
-                  <h4 className="font-bold text-base" style={{ color: "var(--color-primary-black)" }}>
-                    {card.title}
-                  </h4>
-                  <p className="text-sm" style={{ color: "#555555" }}>
-                    {card.desc}
-                  </p>
-                </div>
-              ))}
+              {
+                [
+                  {
+                    title: "Hardware",
+                    desc: "Controla sensores, leitores e atuadores da esteira, automatizando etapas como identificação, movimentação e retenção dos itens no processo.",
+                  },
+                  {
+                    title: "Software",
+                    desc: "Integra hardware, API, banco de dados e interface web para validar informações, registrar etapas da operação e acompanhar o processo em tempo real.",
+                  },
+                  {
+                    title: "Modelagem 3D",
+                    desc: "Estrutura desenvolvida em CAD para organizar os componentes mecânicos e eletrônicos, garantindo precisão, montagem eficiente e prototipagem do módulo.",
+                  },
+                  {
+                    title: "Inteligência de Dados",
+                    desc: "Transforma os dados operacionais em dashboards com indicadores, rastreabilidade e análises de desempenho para apoiar decisões e monitorar a operação.",
+                  },
+                ].map((card) => (
+                  <div
+                    key={card.title}
+                    className="rounded-lg p-6 flex flex-col gap-2"
+                    style={{
+                      backgroundColor: "var(--color-gray-light)",
+                      borderLeft: "4px solid var(--color-primary-yellow)",
+                    }}
+                  >
+                    <h4 className="font-bold text-base" style={{ color: "var(--color-primary-black)" }}>
+                      {card.title}
+                    </h4>
+                    <p className="text-sm" style={{ color: "#555555" }}>
+                      {card.desc}
+                    </p>
+                  </div>
+                ))}
             </div>
           </div>
         </section>
@@ -150,7 +151,7 @@ export default function Home() {
           <div className="max-w-3xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
               { value: "5", label: "Integrantes" },
-              { value: "6+", label: "Meses de Projeto" },
+              { value: "4", label: "Meses de Projeto" },
               { value: "3", label: "Frentes: SW · HW · BI" },
               { value: "∞", label: "Café consumido" },
             ].map((stat) => (
@@ -178,7 +179,7 @@ export default function Home() {
         >
           <div className="max-w-xl mx-auto flex flex-col items-center gap-6">
             <h2 className="text-3xl font-black" style={{ color: "#ffffff" }}>
-              Pronto para começar?
+              Seja parte da revolução!
             </h2>
             <p className="text-sm" style={{ color: "#aaaaaa" }}>
               Acesse o sistema e tenha controle total do seu estoque agora mesmo.

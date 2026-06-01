@@ -2,7 +2,7 @@
 
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 // ─────────────────────────────────────────────
 // DADOS DO TIME — edite aqui quando tiver as infos reais
@@ -10,78 +10,68 @@ import { useState } from "react";
 const teamMembers = [
   {
     id: 1,
-    name: "Ana Lima",
-    role: "Líder de Projeto",
-    shortDesc: "Scrum Master e responsável pela coordenação geral do time.",
-    avatar: { initials: "AL", bg: "#1d4ed8" },
-    fullName: "Ana Carolina Lima",
-    course: "Engenharia de Computação — Senac Santo Amaro",
-    linkedin: "linkedin.com/in/ana-carolina-lima",
-    github: "github.com/analima",
-    bio: "Estudante de Engenharia de Computação com foco em gestão de projetos e desenvolvimento fullstack. Apaixonada por metodologias ágeis e boas práticas de engenharia de software.",
+    name: "André Richard",
+    role: "Projetista",
+    shortDesc: "Responsável pela prototipagem, modelagem 3D e montagem física.",
+    photo: "/img/members/andre.jpeg",
+    fullName: "André Richard Sanches",
+    linkedin: "https://www.linkedin.com/in/andrerichardsanches/",
+    bio: "Com foco em prototipagem e modelagem 3D, combina criatividade e precisão técnica para transformar ideias em protótipos concretos. Especialista no uso de ferramentas CAD e equipamentos de fabricação digital.",
     projectRole:
-      "Coordenou o time durante todo o ciclo de desenvolvimento, conduziu as cerimônias Scrum, definiu a arquitetura do sistema e foi responsável pelas principais integrações entre frontend e backend.",
-    skills: ["Scrum", "Next.js", "Node.js", "TypeScript", "Liderança"],
+      "Realizou a modelagem 3D, utilizando softwares CAD, e a montagem física, utilizando máquina de corte a laser, impressora 3D e ferramentas manuais.",
+    skills: ["CAD", "Modelagem 3D", "Prototipagem", "Montagem Física", "Solidworks"],
   },
   {
     id: 2,
-    name: "Bruno Santos",
-    role: "Desenvolvedor Backend",
-    shortDesc: "Responsável pela API RESTful e banco de dados.",
-    avatar: { initials: "BS", bg: "#15803d" },
-    fullName: "Bruno Henrique Santos",
-    course: "Engenharia de Computação — Senac Santo Amaro",
-    linkedin: "linkedin.com/in/bruno-santos",
-    github: "github.com/bsantos",
-    bio: "Desenvolvedor com foco em arquitetura de sistemas e segurança de APIs. Entusiasta de bancos de dados relacionais e boas práticas de desenvolvimento back-end.",
+    name: "Fernanda Rodrigues",
+    role: "Analista de Dados",
+    shortDesc: "Responsável pelo dashboard e tratamento de dados.",
+    photo: "/img/members/fernanda.jpeg",
+    fullName: "Fernanda Rodrigues Nascimento",
+    linkedin: "https://www.linkedin.com/in/fernanda-rodrigues-nascimento/",
+    bio: "Especialista em análise de dados e visualização de informações, com habilidade em transformar dados brutos em insights acionáveis. Focada em apoiar decisões estratégicas com precisão e clareza.",
     projectRole:
-      "Desenvolveu toda a camada de backend, incluindo os endpoints da API RESTful, modelagem do banco de dados e autenticação de usuários.",
-    skills: ["Node.js", "Express", "PostgreSQL", "REST API", "TypeScript"],
+      "Criou o dashboard e implementou o tratamento de dados, garantindo a precisão e a relevância das informações apresentadas.",
+    skills: ["Power BI", "Dados", "Excel", "SQL", "Liderança"],
   },
   {
     id: 3,
-    name: "Carla Mendes",
-    role: "Desenvolvedora Frontend",
-    shortDesc: "Responsável pela interface e experiência do usuário.",
-    avatar: { initials: "CM", bg: "#7c3aed" },
-    fullName: "Carla Beatriz Mendes",
-    course: "Engenharia de Computação — Senac Santo Amaro",
-    linkedin: "linkedin.com/in/carla-mendes",
-    github: "github.com/carlamendes",
-    bio: "Apaixonada por design de interfaces e acessibilidade. Acredita que uma boa UX é o diferencial de qualquer produto digital.",
+    name: "Higor Cabral",
+    role: "Eletrônica",
+    shortDesc: "Responsável pelo hardware e circuito eletrônico.",
+    photo: "/img/members/higor.jpeg",
+    fullName: "Higor Cabral Cavalcante",
+    linkedin: "https://www.linkedin.com/in/higor-cabral-167b52227/",
+    bio: "Especialista em eletrônica e desenvolvimento de circuitos, com foco em soluções eficientes para sistemas embarcados. Comprometido com a qualidade e a inovação em cada etapa do projeto.",
     projectRole:
-      "Desenvolveu as telas do sistema utilizando Next.js e Tailwind CSS, garantindo responsividade, acessibilidade e consistência visual em toda a aplicação.",
-    skills: ["React", "Next.js", "Tailwind CSS", "Figma", "Acessibilidade"],
+      "Desenvolveu o circuito eletrônico, incluindo a seleção de componentes, a criação do layout da placa e a montagem no modelo físico.",
+    skills: ["Eletrônica", "Circuitos", "Prototipagem", "Montagem Física", "Componentes Eletrônicos"],
   },
   {
     id: 4,
-    name: "Diego Costa",
-    role: "Designer UI/UX",
-    shortDesc: "Responsável pela identidade visual e prototipagem.",
-    avatar: { initials: "DC", bg: "#b45309" },
-    fullName: "Diego Augusto Costa",
-    course: "Engenharia de Computação — Senac Santo Amaro",
-    linkedin: "linkedin.com/in/diego-costa",
-    github: "github.com/diegocosta",
-    bio: "Designer e desenvolvedor com interesse em branding e experiência do usuário. Criou a identidade visual Mardré Solutions do zero.",
+    name: "Pedro Alves",
+    role: "Analista de Processos",
+    shortDesc: "Responsável pela documentação e definição de processos.",
+    photo: "/img/members/pedro.jpeg",
+    fullName: "Pedro Alves de Souza Moraes",
+    linkedin: "https://www.linkedin.com/in/pedroalvessouza/",
+    bio: "Com experiência em documentação e definição de processos, atua como ponto de organização e clareza dentro da equipe. Focado em garantir a eficiência operacional e a rastreabilidade das informações.",
     projectRole:
-      "Criou o manual de identidade visual da marca, os protótipos no Figma e colaborou no desenvolvimento dos componentes visuais do frontend.",
-    skills: ["Figma", "Branding", "Prototipagem", "UI Design", "CSS"],
+      "Documentou e definiu os processos do projeto, elaborando relatórios, fluxogramas e diagramas que garantiram a eficiência e organização da equipe.",
+    skills: ["Fluxograma", "Documentação", "Diagramas", "Organização", "Office"],
   },
   {
     id: 5,
-    name: "Eduardo Ferreira",
-    role: "Analista de Requisitos",
-    shortDesc: "Responsável pelo levantamento e documentação de requisitos.",
-    avatar: { initials: "EF", bg: "#be123c" },
-    fullName: "Eduardo Renato Ferreira",
-    course: "Engenharia de Computação — Senac Santo Amaro",
-    linkedin: "linkedin.com/in/eduardo-ferreira",
-    github: "github.com/eferreira",
-    bio: "Focado em engenharia de software e documentação técnica. Garante que as necessidades do cliente sejam traduzidas em especificações claras para o time.",
+    name: "Rafael Pequino",
+    role: "Analista de TI",
+    shortDesc: "Responsável pelo desenvolvimento do software.",
+    photo: "/img/members/rafael.png",
+    fullName: "Rafael Pequino Freire",
+    linkedin: "https://www.linkedin.com/in/rafael-pequino-7b5b82209/",
+    bio: "Desenvolvedor com experiência em análise e desenvolvimento de sistemas, atuando do front-end ao back-end. Busca soluções limpas, eficientes e de fácil manutenção.",
     projectRole:
-      "Conduziu o levantamento de requisitos com as partes interessadas, elaborou o documento de requisitos funcionais e não funcionais, e realizou os testes de aceitação.",
-    skills: ["UML", "BDD", "Testes", "Documentação", "Análise de Sistemas"],
+      "Desenvolveu e aplicou o software do projeto, incluindo interface, banco de dados e integração com APIs.",
+    skills: ["React.js", "C#", "SQL", "Clean Code", "Análise de Sistemas"],
   },
 ];
 
@@ -95,24 +85,18 @@ type TeamMember = (typeof teamMembers)[number];
 // ─────────────────────────────────────────────
 function Avatar({ member, size = 80 }: { member: TeamMember; size?: number }) {
   return (
-    <div
+    <img
+      src={member.photo}
+      alt={member.name}
       style={{
         width: size,
         height: size,
         borderRadius: "50%",
-        backgroundColor: member.avatar.bg,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontWeight: 900,
-        fontSize: size * 0.3,
-        color: "#ffffff",
+        objectFit: "cover",
         flexShrink: 0,
         border: "3px solid var(--color-primary-yellow)",
       }}
-    >
-      {member.avatar.initials}
-    </div>
+    />
   );
 }
 
@@ -126,6 +110,14 @@ function MemberModal({
   member: TeamMember;
   onClose: () => void;
 }) {
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
   return (
     <div
       style={{
@@ -188,9 +180,7 @@ function MemberModal({
             >
               {member.fullName}
             </h2>
-            <p style={{ color: "#888888", fontSize: "0.75rem", marginTop: "4px" }}>
-              {member.course}
-            </p>
+
           </div>
           <button
             onClick={onClose}
@@ -290,7 +280,7 @@ function MemberModal({
           {/* Links */}
           <div style={{ display: "flex", gap: "12px" }}>
             <a
-              href={`https://${member.linkedin}`}
+              href={member.linkedin}
               target="_blank"
               rel="noreferrer"
               style={{
@@ -301,19 +291,6 @@ function MemberModal({
               }}
             >
               LinkedIn ↗
-            </a>
-            <a
-              href={`https://${member.github}`}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                fontSize: "0.8rem",
-                color: "var(--color-primary-black)",
-                fontWeight: 600,
-                textDecoration: "underline",
-              }}
-            >
-              GitHub ↗
             </a>
           </div>
         </div>
@@ -340,7 +317,7 @@ export default function SobrePage() {
 
         {/* ── BANNER ── */}
         <section
-          className="py-16 px-6 text-center"
+          className="pt-16 pb-4 px-6 text-center"
           style={{ backgroundColor: "var(--color-primary-black)" }}
         >
           <h1 className="text-4xl font-black" style={{ color: "#ffffff" }}>
@@ -348,8 +325,7 @@ export default function SobrePage() {
             <span style={{ color: "var(--color-primary-yellow)" }}>Nós</span>
           </h1>
           <p className="mt-3 text-sm max-w-xl mx-auto" style={{ color: "#888888" }}>
-            Somos um grupo de estudantes de Engenharia de Computação da Senac Santo Amaro, responsáveis
-            pelo desenvolvimento do MARDRÉ — Módulo Autônomo de Reconhecimento e Distribuição Robotizada de Elementos.
+            Somos um grupo de estudantes do 5º semestre de Engenharia de Computação da Senac Santo Amaro, responsáveis pelo projeto <strong>Mardré Solution</strong>
           </p>
           <div
             className="w-16 h-1 rounded mx-auto mt-6"
@@ -359,7 +335,7 @@ export default function SobrePage() {
 
         {/* ── FOTO DO GRUPO ── */}
         <section
-          className="py-16 px-6"
+          className="pt-4 pb-16 px-6"
           style={{
             backgroundColor: "#111111",
             backgroundImage:
@@ -372,30 +348,17 @@ export default function SobrePage() {
               O Time
             </h2>
 
-            {/* Placeholder para foto do grupo — substitua por <Image> quando tiver a foto real */}
-            <div
+            <img
+              src="/img/members/all.png"
+              alt="Foto do grupo"
               style={{
                 width: "100%",
                 maxWidth: "720px",
-                height: "320px",
-                backgroundColor: "#d1d5db",
                 borderRadius: "12px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                border: "3px dashed var(--color-primary-yellow)",
-                flexDirection: "column",
-                gap: "8px",
+                objectFit: "cover",
+                border: "3px solid var(--color-primary-yellow)",
               }}
-            >
-              <span style={{ fontSize: "2.5rem" }}>📸</span>
-              <span style={{ color: "#666666", fontSize: "0.9rem", fontWeight: 600 }}>
-                Foto do grupo — adicionar imagem real aqui
-              </span>
-              <span style={{ color: "#999999", fontSize: "0.75rem" }}>
-                Substitua este bloco por: &lt;Image src=&quot;/img/foto-grupo.jpg&quot; /&gt;
-              </span>
-            </div>
+            />
           </div>
         </section>
 
