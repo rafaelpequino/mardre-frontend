@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useState } from "react";
@@ -19,7 +19,7 @@ export default function LoginPage() {
     // Simple credential check — replace with real auth when available
     if (username === "admin" && password === "admin") {
       localStorage.setItem("mardre_auth", "true");
-      router.push("/estoque");
+      router.push("/sistema");
     } else {
       setError("Usuário ou senha incorretos.");
       setLoading(false);
@@ -155,3 +155,5 @@ export default function LoginPage() {
     </div>
   );
 }
+
+

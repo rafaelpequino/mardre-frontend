@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import InitiateButton from "@/app/components/InitiateButton";
@@ -194,4 +194,6 @@ export default function Home() {
     </div>
   );
 }
+
+
 

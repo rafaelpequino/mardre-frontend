@@ -1,4 +1,4 @@
-export default function Footer() {
+﻿export default function Footer() {
   return (
     <footer
       className="w-full py-5 px-6 text-center"
@@ -12,4 +12,6 @@ export default function Footer() {
     </footer>
   );
 }
+
+
 

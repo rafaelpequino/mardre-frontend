@@ -2,26 +2,43 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
-const navItems = [
-  { label: "Início", href: "/" },
-  { label: "Sobre Nós", href: "/sobre" },
+const publicNavItems = [
+  { label: "In�cio", href: "/" },
+  { label: "Sobre N�s", href: "/sobre" },
   { label: "Projeto", href: "/projeto" },
   { label: "Login", href: "/login" },
 ];
 
+const systemNavItems = [
+  { label: "In�cio", href: "/sistema" },
+  { label: "Mat�ria Prima", href: "/materia-prima" },
+  { label: "Processamento", href: "/processamento" },
+];
+
+const SYSTEM_PATHS = ["/sistema", "/materia-prima", "/processamento"];
+
 export default function HamburgerNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
 
-  // Lock body scroll when drawer is open
+  const isSystem = SYSTEM_PATHS.some((p) => pathname.startsWith(p));
+  const accent = "var(--color-primary-yellow)";
+  const accentBg = isSystem ? "rgba(245,180,0,0.08)" : "rgba(245,180,0,0.07)";
+  const navItems = isSystem ? systemNavItems : publicNavItems;
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    return () => { document.body.style.overflow = ""; };
   }, [open]);
+
+  const handleLogout = () => {
+    localStorage.removeItem("mardre_auth");
+    setOpen(false);
+    router.push("/");
+  };
 
   return (
     <>
@@ -31,18 +48,9 @@ export default function HamburgerNav() {
         aria-label="Abrir menu"
         className="flex flex-col justify-center gap-1.5 p-2 cursor-pointer"
       >
-        <span
-          className="block w-6 h-0.5 rounded"
-          style={{ backgroundColor: "#ffffff" }}
-        />
-        <span
-          className="block w-6 h-0.5 rounded"
-          style={{ backgroundColor: "#ffffff" }}
-        />
-        <span
-          className="block w-6 h-0.5 rounded"
-          style={{ backgroundColor: "#ffffff" }}
-        />
+        <span className="block w-6 h-0.5 rounded" style={{ backgroundColor: "#ffffff" }} />
+        <span className="block w-6 h-0.5 rounded" style={{ backgroundColor: "#ffffff" }} />
+        <span className="block w-6 h-0.5 rounded" style={{ backgroundColor: "#ffffff" }} />
       </button>
 
       {/* Overlay */}
@@ -69,7 +77,7 @@ export default function HamburgerNav() {
           width: "280px",
           zIndex: 50,
           backgroundColor: "var(--color-primary-black)",
-          borderLeft: "3px solid var(--color-primary-yellow)",
+          borderLeft: `3px solid ${accent}`,
           transform: open ? "translateX(0)" : "translateX(100%)",
           transition: "transform 0.3s ease",
           display: "flex",
@@ -80,28 +88,35 @@ export default function HamburgerNav() {
         {/* Drawer Header */}
         <div
           className="flex items-center justify-between px-6 py-5"
-          style={{ borderBottom: "1px solid #2a2a2a" }}
+          style={{ borderBottom: `1px solid ${isSystem ? "#1a3a3a" : "#2a2a2a"}` }}
         >
-          <span
-            className="font-black text-sm tracking-widest uppercase"
-            style={{ color: "var(--color-primary-yellow)" }}
-          >
-            Menu
-          </span>
+          <div className="flex flex-col gap-0.5">
+            <span
+              className="font-black text-sm tracking-widest uppercase"
+              style={{ color: accent }}
+            >
+              {isSystem ? "Sistema" : "Menu"}
+            </span>
+            {isSystem && (
+              <span className="text-xs" style={{ color: "#888888" }}>
+                Mardr� Solutions
+              </span>
+            )}
+          </div>
           <button
             onClick={() => setOpen(false)}
             aria-label="Fechar menu"
             className="cursor-pointer text-xl leading-none font-light"
             style={{ color: "#aaaaaa" }}
           >
-            ✕
+            ?
           </button>
         </div>
 
         {/* Nav Links */}
         <nav className="flex flex-col py-4 flex-1">
           {navItems.map((item) => {
-            const active = pathname === item.href;
+            const active = pathname === item.href || (item.href !== "/sistema" && pathname.startsWith(item.href));
             return (
               <Link
                 key={item.href}
@@ -109,29 +124,48 @@ export default function HamburgerNav() {
                 onClick={() => setOpen(false)}
                 className="px-6 py-4 font-semibold text-sm tracking-wider uppercase transition-colors"
                 style={{
-                  color: active ? "var(--color-primary-yellow)" : "#cccccc",
-                  borderRight: active
-                    ? "4px solid var(--color-primary-yellow)"
-                    : "4px solid transparent",
-                  backgroundColor: active
-                    ? "rgba(245,180,0,0.07)"
-                    : "transparent",
+                  color: active ? "#ffffff" : "#cccccc",
+                  borderRight: active ? `4px solid ${accent}` : "4px solid transparent",
+                  backgroundColor: active ? accentBg : "transparent",
+                  textShadow: active ? "none" : "none",
                 }}
               >
-                {item.label}
+                <span style={{ color: active ? accent : "#ffffff" }}>{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
+        {/* Logout (s� no sistema) */}
+        {isSystem && (
+          <div style={{ borderTop: "1px solid #1a3a3a", padding: "16px 24px" }}>
+            <button
+              onClick={handleLogout}
+              className="w-full px-4 py-3 rounded font-semibold text-sm tracking-wider uppercase transition-all cursor-pointer"
+              style={{
+                border: "2px solid #ef4444",
+                color: "#ef4444",
+                backgroundColor: "transparent",
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "rgba(239,68,68,0.1)")}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
+            >
+              ? Sair
+            </button>
+          </div>
+        )}
+
         {/* Drawer Footer */}
         <div
-          className="px-6 py-5 text-xs"
-          style={{ color: "#444444", borderTop: "1px solid #2a2a2a" }}
+          className="px-6 py-4 text-xs"
+          style={{ color: "#444444", borderTop: "1px solid #1e1e1e" }}
         >
-          © 2025 Mardré Solutions
+          � 2025 Mardr� Solutions
         </div>
       </div>
     </>
   );
 }
+
+
+

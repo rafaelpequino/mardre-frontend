@@ -1,4 +1,4 @@
-import Header from "@/app/components/Header";
+﻿import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 
 // ─────────────────────────────────────────────
@@ -578,3 +578,5 @@ export default function ProjetoPage() {
     </div>
   );
 }
+
+
