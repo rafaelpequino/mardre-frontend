@@ -18,134 +18,253 @@ const projectStages = [
   {
     id: 1,
     phase: "Fase 01",
-    title: "Levantamento de Requisitos",
+    title: "Brainstorm e Planejamento do Projeto",
     period: "Março 2025",
     description:
-      "Definição do escopo do sistema completo (hardware + software + BI). Identificação das necessidades operacionais, entrevistas com potenciais usuários e análise de processos de distribuição manual existentes.",
+      "Alinhamento inicial da equipe para definir a proposta do projeto, organizar o cronograma de execução e distribuir as primeiras responsabilidades entre os integrantes.",
     deliverables: [
-      "Documento de Requisitos Funcionais e Não Funcionais",
-      "Mapa de stakeholders e fluxo operacional atual",
-      "Definição do escopo: módulo físico, API, frontend e dashboard",
-      "Backlog inicial do projeto",
-    ],
-    hasImage: true,
-    imageLabel: "Diagrama de Casos de Uso — adicionar imagem real",
-    imageFile: "/img/projeto-requisitos.jpg",
-  },
-  {
-    id: 2,
-    phase: "Fase 02",
-    title: "Modelagem 3D e Projeto de Hardware",
-    period: "Março – Abril 2025",
-    description:
-      "Projeto e modelagem CAD da estrutura física do módulo autônomo. Seleção de componentes eletrônicos (microcontroladores, sensores de presença, encoders e atuadores), esquemáticos de circuito e prototipagem em impressão 3D.",
-    deliverables: [
-      "Modelo CAD 3D do módulo (arquivos .STL / .STEP)",
-      "Esquemático elétrico e lista de materiais (BOM)",
-      "Protótipo físico impresso em 3D",
-      "Documentação de montagem e encaixe dos componentes",
-    ],
-    hasImage: true,
-    imageLabel: "Modelo 3D do módulo — adicionar imagem real",
-    imageFile: "/img/projeto-modelagem3d.jpg",
-  },
-  {
-    id: 3,
-    phase: "Fase 03",
-    title: "Firmware e Integração de Hardware",
-    period: "Abril 2025",
-    description:
-      "Desenvolvimento do firmware embarcado para controle dos sensores e atuadores. Implementação da lógica de reconhecimento e distribuição autônoma de elementos, comunicação serial com o backend e calibração dos componentes físicos.",
-    deliverables: [
-      "Firmware embarcado funcional",
-      "Lógica de reconhecimento e classificação de elementos",
-      "Comunicação serial / MQTT com o backend",
-      "Relatório de calibração dos sensores",
-    ],
-    hasImage: true,
-    imageLabel: "Diagrama de circuito e firmware — adicionar imagem real",
-    imageFile: "/img/projeto-firmware.jpg",
-  },
-  {
-    id: 4,
-    phase: "Fase 04",
-    title: "Desenvolvimento do Backend",
-    period: "Abril – Maio 2025",
-    description:
-      "Implementação da API RESTful com Node.js e Express para receber os dados do módulo físico, registrá-los no banco de dados PostgreSQL e disponibilizá-los ao frontend e ao Power BI.",
-    deliverables: [
-      "API RESTful documentada (endpoints de operação, histórico e status)",
-      "Banco de dados modelado e migrado",
-      "Autenticação JWT implementada",
-      "Conector de dados para o Power BI",
-    ],
-    hasImage: true,
-    imageLabel: "Diagrama de arquitetura do sistema — adicionar imagem real",
-    imageFile: "/img/projeto-backend.jpg",
-  },
-  {
-    id: 5,
-    phase: "Fase 05",
-    title: "Desenvolvimento do Frontend",
-    period: "Maio 2025",
-    description:
-      "Construção da interface web com Next.js, TypeScript e Tailwind CSS. Monitoramento em tempo real do módulo, histórico de operações e integração com o dashboard Power BI.",
-    deliverables: [
-      "Telas de login, painel de controle, histórico e configurações",
-      "Componentes reutilizáveis e Design System da marca",
-      "Integração completa com a API",
-      "Embed do dashboard Power BI na interface",
-    ],
-    hasImage: true,
-    imageLabel: "Capturas de tela do sistema — adicionar imagem real",
-    imageFile: "/img/projeto-frontend.jpg",
-  },
-  {
-    id: 6,
-    phase: "Fase 06",
-    title: "Dashboard Power BI",
-    period: "Maio – Junho 2025",
-    description:
-      "Criação do dashboard analítico no Power BI conectado diretamente ao banco de dados. Visualização de KPIs operacionais, volume de distribuições, tempo de ciclo, taxa de acerto do reconhecimento e histórico por período.",
-    deliverables: [
-      "Dashboard Power BI publicado e embarcado no sistema",
-      "Relatórios de KPIs operacionais",
-      "Conexão live com o banco de dados PostgreSQL",
-      "Documentação dos indicadores monitorados",
-    ],
-    hasImage: true,
-    imageLabel: "Dashboard Power BI — adicionar imagem real",
-    imageFile: "/img/projeto-powerbi.jpg",
-  },
-  {
-    id: 7,
-    phase: "Fase 07",
-    title: "Testes, Integração e Validação",
-    period: "Junho 2025",
-    description:
-      "Testes integrados de todo o sistema: hardware, firmware, API, frontend e dashboard. Validação do ciclo completo de operação autônoma do módulo e coleta de métricas de desempenho.",
-    deliverables: [
-      "Relatório de testes integrados (HW + SW)",
-      "Métricas de precisão do reconhecimento",
-      "Registro e correção de falhas",
-      "Validação do ciclo completo de operação",
+      "Definição inicial da proposta do projeto",
+      "Cronograma macro de execução",
+      "Distribuição inicial de responsabilidades",
+      "Planejamento geral das etapas",
     ],
     hasImage: false,
     imageLabel: "",
     imageFile: "",
   },
   {
+    id: 2,
+    phase: "Fase 02",
+    title: "Definição do Produto e do Fluxo",
+    period: "Março 2025",
+    description:
+      "Definição do funcionamento do produto e construção do fluxo operacional do processo, detalhando como o sistema físico e digital iria atuar desde a entrada até a saída das informações.",
+    deliverables: [
+      "Fluxograma do processo",
+      "Definição funcional do produto",
+      "Mapeamento do funcionamento geral do sistema",
+      "Visão inicial da integração entre hardware e software",
+    ],
+    hasImage: true,
+    imageLabel: "Definição do produto e do fluxo",
+    imageFile: "/img/step-by-step/01.jpg",
+  },
+  {
+    id: 3,
+    phase: "Fase 03",
+    title: "Planejamento Técnico e Levantamento de Custos",
+    period: "Março 2025",
+    description:
+      "Levantamento dos componentes necessários, análise de viabilidade técnica e financeira e organização dos recursos necessários para execução do projeto.",
+    deliverables: [
+      "Levantamento de materiais e componentes",
+      "Estimativa de custos do projeto",
+      "Planejamento técnico inicial",
+      "Análise de viabilidade de execução",
+    ],
+    hasImage: false,
+    imageLabel: "",
+    imageFile: "",
+  },
+  {
+    id: 4,
+    phase: "Fase 04",
+    title: "Compra de Materiais",
+    period: "Março 2025",
+    description:
+      "Aquisição dos materiais e componentes definidos no planejamento para viabilizar a montagem física, eletrônica e estrutural do protótipo.",
+    deliverables: [
+      "Compra dos componentes eletrônicos",
+      "Compra dos materiais estruturais",
+      "Organização dos itens adquiridos",
+      "Base física para início da montagem",
+    ],
+    hasImage: false,
+    imageLabel: "",
+    imageFile: "",
+  },
+  {
+    id: 5,
+    phase: "Fase 05",
+    title: "Criação da Identidade Visual",
+    period: "Março 2025",
+    description:
+      "Desenvolvimento da identidade visual do projeto, incluindo definição de nome, conceito visual, cores e elementos gráficos para uso nas interfaces e materiais de apresentação.",
+    deliverables: [
+      "Definição da identidade visual do projeto",
+      "Paleta de cores e tipografia",
+      "Elementos gráficos da marca",
+      "Base visual para interface e apresentação",
+    ],
+    hasImage: true,
+    imageLabel: "Criação da identidade visual",
+    imageFile: "/img/step-by-step/02.jpeg",
+  },
+  {
+    id: 6,
+    phase: "Fase 06",
+    title: "Modelagem e Adaptação do Protótipo Anterior",
+    period: "Março – Abril 2025",
+    description:
+      "Aproveitamento e adaptação de uma modelagem anterior como base para o novo projeto, com ajustes estruturais e funcionais voltados ao novo contexto do sistema.",
+    deliverables: [
+      "Adaptação do protótipo anterior",
+      "Revisão estrutural da modelagem",
+      "Ajustes para o novo funcionamento",
+      "Preparação da base física do projeto",
+    ],
+    hasImage: true,
+    imageLabel: "Modelagem e adaptação do protótipo anterior",
+    imageFile: "/img/step-by-step/03.jpeg",
+  },
+  {
+    id: 7,
+    phase: "Fase 07",
+    title: "Construção Física da Balança, Esteira, Câmera e Leitor",
+    period: "Abril 2025",
+    description:
+      "Montagem das principais estruturas físicas do sistema, incluindo balança, esteira, suporte da câmera e leitor de código, formando a base operacional do protótipo.",
+    deliverables: [
+      "Construção física da balança",
+      "Montagem da estrutura da esteira",
+      "Instalação física da câmera",
+      "Instalação e adaptação do leitor de código",
+    ],
+    hasImage: true,
+    imageLabel: "Construção física da balança, esteira, câmera e leitor",
+    imageFile: "/img/step-by-step/04.png",
+  },
+  {
     id: 8,
     phase: "Fase 08",
-    title: "Apresentação Final",
+    title: "Montagem e Ajustes da Parte Eletrônica",
+    period: "Abril – Maio 2025",
+    description:
+      "Montagem do circuito eletrônico, implementação da lógica de funcionamento e realização de ajustes de integração entre os dispositivos do sistema.",
+    deliverables: [
+      "Montagem virtual do circuito eletrônico",
+      "Montagem física do circuito",
+      "Criação da lógica e do código",
+      "Integração e testes eletrônicos iniciais",
+    ],
+    hasImage: true,
+    imageLabel: "Montagem e ajustes da parte eletrônica",
+    imageFile: "/img/step-by-step/05.png",
+  },
+  {
+    id: 9,
+    phase: "Fase 09",
+    title: "Estruturação do Banco de Dados",
+    period: "Março – Abril 2025",
+    description:
+      "Planejamento e organização da base de dados necessária para registrar informações operacionais, indicadores e integração com os demais módulos do sistema.",
+    deliverables: [
+      "Estrutura inicial do banco de dados",
+      "Definição das entidades e relacionamentos",
+      "Base para integração com API e interface",
+      "Organização dos dados do sistema",
+    ],
+    hasImage: true,
+    imageLabel: "Estruturação do banco de dados",
+    imageFile: "/img/step-by-step/06.png",
+  },
+  {
+    id: 10,
+    phase: "Fase 10",
+    title: "Protótipo e Desenvolvimento da Interface",
+    period: "Abril – Maio 2025",
+    description:
+      "Criação do protótipo visual e desenvolvimento da interface do sistema, com foco no acompanhamento do processo, visualização das informações e integração com os dados operacionais.",
+    deliverables: [
+      "Protótipo da nova interface",
+      "Desenvolvimento da interface",
+      "Integração com a API no frontend",
+      "Visualização operacional do sistema",
+    ],
+    hasImage: true,
+    imageLabel: "Protótipo e desenvolvimento da interface",
+    imageFile: "/img/step-by-step/07.png",
+  },
+  {
+    id: 11,
+    phase: "Fase 11",
+    title: "Desenvolvimento da API e Integração do Sistema",
+    period: "Abril – Maio 2025",
+    description:
+      "Desenvolvimento da API responsável pela comunicação entre banco de dados, interface e demais componentes do sistema, garantindo integração entre as partes do projeto.",
+    deliverables: [
+      "Planejamento da API",
+      "Desenvolvimento da comunicação com o banco",
+      "Integração com o frontend",
+      "Base de comunicação entre os módulos",
+    ],
+    hasImage: false,
+    imageLabel: "",
+    imageFile: "",
+  },
+  {
+    id: 12,
+    phase: "Fase 12",
+    title: "Criação dos Dashboards e Planilhas de Indicadores",
+    period: "Maio 2025",
+    description:
+      "Desenvolvimento dos painéis de acompanhamento e planilhas de indicadores para apoiar a análise de custos, estoque e desempenho do sistema.",
+    deliverables: [
+      "Levantamento dos dados e indicadores",
+      "Dashboard de indicadores",
+      "Dashboard de custos e estoque",
+      "Planilha GHG com evidências de custo",
+    ],
+    hasImage: true,
+    imageLabel: "Criação dos dashboards e planilhas de indicadores",
+    imageFile: "/img/step-by-step/08.png",
+  },
+  {
+    id: 13,
+    phase: "Fase 13",
+    title: "Testes e Ajustes Gerais",
+    period: "Maio – Junho 2025",
+    description:
+      "Realização de testes integrados em todas as frentes do projeto, com correções e ajustes necessários para garantir o funcionamento adequado do sistema físico e digital.",
+    deliverables: [
+      "Testes do sistema físico",
+      "Testes da eletrônica",
+      "Testes da interface e integração",
+      "Ajustes gerais de funcionamento",
+    ],
+    hasImage: false,
+    imageLabel: "",
+    imageFile: "",
+  },
+  {
+    id: 14,
+    phase: "Fase 14",
+    title: "Elaboração do Artigo e do Banner",
+    period: "Maio – Junho 2025",
+    description:
+      "Produção dos materiais acadêmicos e visuais de apresentação do projeto, consolidando os resultados, metodologia e identidade visual construída ao longo do semestre.",
+    deliverables: [
+      "Elaboração do artigo",
+      "Produção do banner",
+      "Organização dos resultados do projeto",
+      "Preparação do conteúdo para apresentação",
+    ],
+    hasImage: false,
+    imageLabel: "",
+    imageFile: "",
+  },
+  {
+    id: 15,
+    phase: "Fase 15",
+    title: "Apresentação Final do Projeto",
     period: "Junho 2025",
     description:
-      "Preparação e apresentação do projeto completo para a banca avaliadora da Senac Santo Amaro. Demonstração ao vivo do módulo autônomo em operação, defesa das decisões técnicas de hardware, software e BI, e entrega da documentação.",
+      "Etapa final de apresentação do projeto concluído, demonstrando o funcionamento do sistema, os resultados obtidos e o desenvolvimento realizado pela equipe.",
     deliverables: [
-      "Apresentação de slides técnica",
-      "Demonstração ao vivo do sistema integrado",
-      "Documentação técnica completa",
-      "Repositório público no GitHub",
+      "Apresentação final do projeto",
+      "Demonstração do sistema",
+      "Exposição dos resultados obtidos",
+      "Encerramento do semestre com entrega final",
     ],
     hasImage: false,
     imageLabel: "",
@@ -156,7 +275,21 @@ const projectStages = [
 // ─────────────────────────────────────────────
 // Placeholder de imagem
 // ─────────────────────────────────────────────
-function ImagePlaceholder({ label }: { label: string }) {
+function ImagePlaceholder({ label, src }: { label: string; src?: string }) {
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt={label}
+        style={{
+          width: "100%",
+          borderRadius: "8px",
+          objectFit: "cover",
+          display: "block",
+        }}
+      />
+    );
+  }
   return (
     <div
       style={{
@@ -397,10 +530,10 @@ export default function ProjetoPage() {
                       </ul>
                     </div>
 
-                    {/* Imagem placeholder */}
+                    {/* Imagem */}
                     {stage.hasImage && (
                       <div className="mt-5">
-                        <ImagePlaceholder label={stage.imageLabel} />
+                        <ImagePlaceholder label={stage.imageLabel} src={stage.imageFile || undefined} />
                       </div>
                     )}
                   </div>
